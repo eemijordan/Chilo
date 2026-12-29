@@ -3,11 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>Chilo autonsiirrot</title>
-<meta name="claude:search" content="Laskeutumissivu Chilolle, autojen siirtosovellukselle. Sivu esittelee palvelun yrityksille ja kuljettajille ja näyttää siirron vaiheet tilauksesta luovutukseen. Tummansininen ilta-aiheinen verkkosivu, landing page.">
-<meta name="description" content="Chilo on sovellus autojen siirtoon. Yritys tilaa siirron, kuljettaja ajaa auton perille.">
+<meta name="claude:search" content="Laskeutumissivu Chilolle, autojen siirtosovellukselle. Sivu esittelee palvelun yrityksille ja kuljettajille ja näyttää siirron vaiheet tilauksesta luovutukseen, kertoo palvelun olevan tulossa pian ja antaa sähköpostiosoitteen yhteydenottoon. Tummansininen ilta-aiheinen verkkosivu, landing page.">
+<meta name="description" content="Älä maksa matkasta. Tienaa siitä. Aja siirtoauto määränpäähäsi ja saa matkasta palkkio. Chilo tulossa pian.">
+<meta property="og:title" content="Chilo: Älä maksa matkasta. Tienaa siitä.">
+<meta property="og:description" content="Aja siirtoauto määränpäähäsi ja saa matkasta palkkio. Tulossa pian.">
+<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1b2a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2376bceb'/%3E%3Cpath d='M20.5 12.6a5.6 5.6 0 1 0 0 6.8' fill='none' stroke='%230b1b2a' stroke-width='3'/%3E%3C/svg%3E">
+<script>
+// Sivu avautuu aina ylhäältä: selain ei palauta vanhaa vierityskohtaa eikä osoitteeseen jäänyt #osio siirrä sivua.
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+addEventListener('load',()=>scrollTo({top:0,behavior:'instant'}),{once:true});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wdth,wght@6..12,75..125,200..1000&display=swap">
@@ -19,10 +28,10 @@ html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100
 body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2{font-weight:760;font-stretch:112%;line-height:1.07;letter-spacing:-.018em;text-wrap:balance}
-h1{font-size:clamp(35px,5vw,56px)}h2{font-size:clamp(29px,3.7vw,44px)}
+h1 span{display:block}h1{font-size:clamp(35px,5vw,56px)}h2{font-size:clamp(29px,3.7vw,44px)}
 h3{font-size:19px;line-height:1.3;font-weight:750}
 a{color:inherit}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}section:focus{outline:none}
 .wrap{max-width:1200px;margin:auto;padding-inline:max(20px,4vw)}
 .band{padding-block:clamp(60px,8vw,112px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:12px;background:var(--sky);color:var(--bg);font-weight:720;text-decoration:none;border:1px solid var(--sky);transition:background .15s}
@@ -51,7 +60,7 @@ header .btn{min-height:44px;padding:6px 18px;font-size:16px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
 .steps button{all:unset;box-sizing:border-box;width:100%;height:100%;cursor:pointer;display:flex;flex-direction:column;padding:16px;border-radius:14px;color:var(--soft);font-size:16px;line-height:1.45}
 .steps b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
-.steps button:hover{background:#10273c}.steps button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+@media(hover:hover){.steps button:hover{background:#10273c}}.steps button[aria-pressed=true]{background:var(--card);color:var(--ink)}
 .steps button[aria-pressed=true] b{color:var(--sky)}
 .steps button:focus-visible{outline:3px solid #fff}
 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
@@ -78,18 +87,18 @@ header .btn{min-height:44px;padding:6px 18px;font-size:16px}
 .phone li{background:var(--card);border-radius:14px;padding:15px 16px;margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
 .phone li b{font-size:18px}.phone li span{color:var(--soft);font-size:15px}.phone li em{font-style:normal;font-weight:700;color:var(--sky)}
 
-.end{text-align:center}.end h2{max-width:17em;margin:0 auto 28px}.end .btns{justify-content:center}
+.end{text-align:center}.end h2{max-width:17em;margin:0 auto 14px}.end p{color:var(--soft);max-width:34em;margin:0 auto 20px}.mail{display:inline-block;font-size:clamp(21px,3vw,30px);font-weight:720;color:var(--sky);margin-bottom:26px;padding-block:6px;overflow-wrap:anywhere}
+.soon{display:inline-block;border:1px dashed currentColor;border-radius:12px;padding:9px 16px;font-size:16px;font-weight:680}.end .btns{justify-content:center}
 footer{border-top:1px solid #1c3a55;font-size:16px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-block:22px}
 footer a:not(.logo){text-decoration:none;padding-block:10px}footer a:hover{color:var(--sky)}footer .logo{color:var(--ink)}
-#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--bg);padding:12px 18px;border-radius:12px;font-size:16px;z-index:9}
-#msg:empty{display:none}
 
 @media(max-width:860px){nav{display:none}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){
  .views{grid-template-columns:minmax(0,1fr)}
  .flow .track{display:none}
  .steps{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:28px}
+ h1{font-size:clamp(24px,8.1vw,46px)}.lead{padding-top:12px}.lead p{margin:14px 0 22px}.end .btn{flex:1 1 100%}.app{padding:18px}.phone{padding:18px}
  .lead .btn{flex:1 1 100%}.hero{min-height:780px}.scene{top:auto;bottom:0;height:620px}footer .logo{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash,.spin{animation:none}.track svg,.btn{transition:none}}
@@ -138,13 +147,13 @@ footer a:not(.logo){text-decoration:none;padding-block:10px}footer a:hover{color
 <div class="wrap">
  <header>
   <a class="logo" href="#" aria-label="Chilo, etusivu"><i>C</i>CHILO</a>
-  <nav aria-label="Päävalikko"><a href="#vaiheet">Näin se toimii</a><a href="#yrityksille">Yrityksille</a><a href="#kuljettajille">Kuljettajille</a></nav>
-  <a class="btn quiet" data-link="kirjaudu" href="#">Kirjaudu</a>
+  <nav aria-label="Päävalikko"><a href="#vaiheet">Näin se toimii</a><a href="#kuljettajille">Kuljettajille</a><a href="#yrityksille">Yrityksille</a><a href="#yhteys">Ota yhteyttä</a></nav>
+  <span class="soon">Tulossa pian</span>
  </header>
  <main class="lead">
-  <h1>Siirrä auto kaupungista toiseen</h1>
-  <p>Tilaa siirto Chilossa. Kuljettaja noutaa auton, ajaa sen perille ja luovuttaa sen vastaanottajalle.</p>
-  <div class="btns"><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a><a class="btn quiet" href="#kuljettajille">Aja Chilolle</a></div>
+  <h1>Älä maksa matkasta. <span>Tienaa siitä.</span></h1>
+  <p>Jätä juna ja bussi väliin. Aja siirtoauto määränpäähäsi ja saa matkasta palkkio. Chilo yhdistää kuljettajat ja yritykset, joiden autot pitää saada toiseen kaupunkiin.</p>
+  <div class="btns"><a class="btn" href="#yhteys">Haluan ajaa</a><a class="btn quiet" href="#yrityksille">Tarvitsen siirtoja</a></div>
  </main>
 </div>
 </div>
@@ -165,18 +174,8 @@ footer a:not(.logo){text-decoration:none;padding-block:10px}footer a:hover{color
  <p class="note">Näkymät ovat esimerkkejä.</p>
 </div></section>
 
-<section class="band biz" id="yrityksille"><div class="wrap two">
- <div><h2>Yrityksille, joiden autot ovat väärässä paikassa</h2><p>Oman väen ei tarvitse lähteä ajamaan autoa toiselle paikkakunnalle ja miettiä paluukyytiä. Tilaa siirto ja jatka omia töitä.</p><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a></div>
- <ul class="uses">
-  <li><h3>Autoliikkeet</h3><span>Vaihtoauto toiseen toimipisteeseen tai myyty auto ostajalle.</span></li>
-  <li><h3>Autovuokraamot</h3><span>Toiseen kaupunkiin palautettu auto takaisin omalle asemalle.</span></li>
-  <li><h3>Leasing ja yritysautot</h3><span>Uusi auto käyttäjälle ja vanha palautukseen.</span></li>
-  <li><h3>Korjaamot</h3><span>Auto asiakkaalta huoltoon ja takaisin.</span></li>
- </ul>
-</div></section>
-
 <section class="band drv" id="kuljettajille"><div class="wrap two">
- <div><h2>Kuljettajana valitset itse ajosi</h2><p>Kuljettajaportaalissa näet tarjolla olevat ajot. Ota reitti, joka sopii päivääsi, nouda auto ja aja se perille.</p><div class="btns"><a class="btn" data-link="rekisteroidy" href="#">Rekisteröidy kuljettajaksi</a><a class="btn quiet" data-link="kirjaudu" href="#">Kirjaudu portaaliin</a></div></div>
+ <div><h2>Kuljettajana valitset itse ajosi</h2><p>Oletko menossa Tampereelle? Katso, onko sinne lähdössä auto. Valitse reitti, joka sopii päivääsi, nouda auto ja aja se perille. Lipun ostamisen sijaan saat ajosta palkkion.</p><span class="soon">Rekisteröityminen: tulossa pian</span></div>
  <div class="phone"><h3>Vapaat ajot</h3><ul>
   <li><b>Helsinki – Tampere</b><em>180 km</em><span>Nouto tänään klo 12</span></li>
   <li><b>Turku – Helsinki</b><em>170 km</em><span>Nouto huomenna klo 9</span></li>
@@ -185,25 +184,31 @@ footer a:not(.logo){text-decoration:none;padding-block:10px}footer a:hover{color
  </ul><p class="note">Esimerkkiajoja, matkat noin.</p></div>
 </div></section>
 
-<section class="band end"><div class="wrap"><h2>Mihin autosi pitäisi saada?</h2><div class="btns"><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a><a class="btn quiet" data-link="rekisteroidy" href="#">Rekisteröidy kuljettajaksi</a></div></div></section>
+<section class="band biz" id="yrityksille"><div class="wrap two">
+ <div><h2>Yrityksille, joiden autot ovat väärässä paikassa</h2><p>Oman väen ei tarvitse lähteä ajamaan autoa toiselle paikkakunnalle ja miettiä paluukyytiä. Chilossa tilaat siirron ja jatkat omia töitä.</p><span class="soon">Siirtojen tilaus: tulossa pian</span></div>
+ <ul class="uses">
+  <li><h3>Autoliikkeet</h3><span>Vaihtoauto toiseen toimipisteeseen tai myyty auto ostajalle.</span></li>
+  <li><h3>Autovuokraamot</h3><span>Toiseen kaupunkiin palautettu auto takaisin omalle asemalle.</span></li>
+  <li><h3>Leasing ja yritysautot</h3><span>Uusi auto käyttäjälle ja vanha palautukseen.</span></li>
+  <li><h3>Korjaamot</h3><span>Auto asiakkaalta huoltoon ja takaisin.</span></li>
+ </ul>
+</div></section>
 
-<footer><div class="wrap"><a class="logo" href="#"><i>C</i>CHILO</a><a href="#vaiheet">Näin se toimii</a><a href="#yrityksille">Yrityksille</a><a href="#kuljettajille">Kuljettajille</a></div></footer>
-<div id="msg" role="status"></div>
+<section class="band end" id="yhteys"><div class="wrap"><h2>Kiinnostuitko? Laita viestiä</h2>
+ <p>Chilo on vielä alkuvaiheessa. Kerro, haluaisitko ajaa vai tarvitsetko autojen siirtoja.</p>
+ <a class="mail" id="mail" href="mailto:eemijordan@gmail.com?subject=Chilo">eemijordan@gmail.com</a>
+ <div class="btns"><a class="btn" href="mailto:eemijordan@gmail.com?subject=Chilo%3A%20haluan%20ajaa">Haluan ajaa</a><a class="btn quiet" href="mailto:eemijordan@gmail.com?subject=Chilo%3A%20tarvitsen%20siirtoja">Tarvitsen siirtoja</a></div></div></section>
+
+<footer><div class="wrap"><a class="logo" href="#"><i>C</i>CHILO</a><a href="#vaiheet">Näin se toimii</a><a href="#kuljettajille">Kuljettajille</a><a href="#yrityksille">Yrityksille</a><a href="#yhteys">Ota yhteyttä</a></div></footer>
 
 <script>
 {
-// LISÄÄ OSOITTEET TÄHÄN ennen julkaisua. Kaikki sivun painikkeet käyttävät näitä.
-const LINKS={
-  tilaa:'',         // siirron tilaus tai yhteydenotto
-  rekisteroidy:'',  // kuljettajan rekisteröityminen
-  kirjaudu:''       // kuljettajaportaalin kirjautuminen
-};
-const $=i=>document.getElementById(i);let timer;
-document.querySelectorAll('[data-link]').forEach(a=>{
-  const url=LINKS[a.dataset.link];
-  if(url)a.href=url;
-  else a.addEventListener('click',e=>{e.preventDefault();$('msg').textContent='Tämän painikkeen osoite puuttuu vielä.';clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3500)});
-});
+const $=i=>document.getElementById(i);
+// Valikon linkit vierittävät osioon, mutta eivät jätä #osiota osoitteeseen.
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();const t=$(a.getAttribute('href').slice(1));
+  if(t){t.scrollIntoView();t.tabIndex=-1;t.focus({preventScroll:true})}else scrollTo({top:0});
+}));
 const car=['Auto','Volvo V60, ABC-123'],route=['Reitti','Helsinki – Tampere'];
 const S=[
  [['Siirto on tilattu',[car,route,['Nouto','tänään klo 12']]],['Uusi ajo tarjolla',[route,['Matka','noin 180 km'],['Nouto','tänään klo 12']]]],
