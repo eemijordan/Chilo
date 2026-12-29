@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Chilo autonsiirrot</title>
+<meta name="claude:search" content="Laskeutumissivu Chilolle, autojen siirtosovellukselle. Sivu esittelee palvelun yrityksille ja kuljettajille ja näyttää siirron vaiheet tilauksesta luovutukseen. Tummansininen ilta-aiheinen verkkosivu, landing page.">
+<meta name="description" content="Chilo on sovellus autojen siirtoon. Yritys tilaa siirron, kuljettaja ajaa auton perille.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1b2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%2376bceb'/%3E%3Cpath d='M20.5 12.6a5.6 5.6 0 1 0 0 6.8' fill='none' stroke='%230b1b2a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wdth,wght@6..12,75..125,200..1000&display=swap">
+<style>
+/* Värit on poimittu Chilo Driver -sovelluksen kirjautumisnäkymästä */
+:root{--bg:#0b1b2a;--card:#12304b;--field:#1c3a55;--line:#31536f;--sky:#76bceb;--ink:#f2f8fd;--soft:#b3c8d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:760;font-stretch:112%;line-height:1.07;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(35px,5vw,56px)}h2{font-size:clamp(29px,3.7vw,44px)}
+h3{font-size:19px;line-height:1.3;font-weight:750}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(60px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:12px;background:var(--sky);color:var(--bg);font-weight:720;text-decoration:none;border:1px solid var(--sky);transition:background .15s}
+.btn:hover{background:#9bd0f3}
+.btn.quiet{background:#0b1b2acc;color:var(--ink);border-color:#5f88a8}.btn.quiet:hover{background:var(--field)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(860px,max(700px,96svh))}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header{display:flex;align-items:center;gap:28px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.1em;text-decoration:none;margin-right:auto;min-height:44px}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--sky);color:var(--bg);font-style:normal;letter-spacing:0;font-size:17px}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-size:16px;padding-block:10px}nav a:hover{color:var(--sky)}
+header .btn{min-height:44px;padding:6px 18px;font-size:16px}
+.lead{padding-top:clamp(20px,5vh,56px);max-width:660px}
+.lead p{font-size:clamp(17px,1.6vw,20px);max-width:33em;margin:18px 0 26px;color:#dbe8f2}
+.dash{animation:dash 1.1s linear infinite}.spin{animation:spin .8s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dash{to{transform:translateX(-120px)}}@keyframes spin{to{transform:rotate(360deg)}}
+
+.flow{background:var(--bg)}
+.flow .top{max-width:680px}.flow .top p{color:var(--soft);margin-top:14px}
+.track{position:relative;margin:48px 0 0;height:74px}
+.track::before{content:"";position:absolute;inset:auto 0 0;height:16px;border-radius:8px;background:var(--field)}
+.track::after{content:"";position:absolute;inset:auto 12px 7px;height:2px;background:repeating-linear-gradient(90deg,#8fb4cf 0 16px,transparent 16px 32px)}
+.track svg{position:absolute;z-index:1;bottom:5px;width:132px;left:calc(12.5% + var(--p)*25% - 66px);transition:left .7s cubic-bezier(.5,0,.2,1)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.steps button{all:unset;box-sizing:border-box;width:100%;height:100%;cursor:pointer;display:flex;flex-direction:column;padding:16px;border-radius:14px;color:var(--soft);font-size:16px;line-height:1.45}
+.steps b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.steps button:hover{background:#10273c}.steps button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.steps button[aria-pressed=true] b{color:var(--sky)}
+.steps button:focus-visible{outline:3px solid #fff}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.app{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;color:var(--ink)}
+.app small{font-size:14px;color:var(--soft)}
+.app .state{font-size:23px;font-weight:720;line-height:1.25;margin:2px 0 16px}
+.app dl{display:grid;gap:1px;border-radius:12px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
+.app dl div{display:flex;justify-content:space-between;gap:16px;background:var(--field);padding:10px 14px;font-size:16px}
+.app dt{color:var(--soft)}.app dd{text-align:right;font-weight:650}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+.biz{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.two p{margin:18px 0 28px;max-width:34em}.biz p{color:#cfdfeb}
+.uses li{padding:20px 0;border-top:1px solid #3a5f7d}.uses li:last-child{border-bottom:1px solid #3a5f7d}
+.uses span{color:#c0d3e2;display:block;margin-top:2px}
+
+.drv{background:var(--sky);color:var(--bg)}
+.drv .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}.drv .btn:hover{background:var(--card)}
+.drv .btn.quiet{background:transparent;color:var(--bg);border-color:var(--bg)}.drv .btn.quiet:hover{background:#94cdf2}
+.drv :focus-visible{outline-color:var(--bg)}
+.phone{background:var(--bg);color:var(--ink);border-radius:26px;padding:24px;box-shadow:0 26px 0 -10px #5ba4d6}
+.phone .note{margin:14px 0 0}.phone h3{font-size:22px;margin-bottom:14px}
+.phone li{background:var(--card);border-radius:14px;padding:15px 16px;margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.phone li b{font-size:18px}.phone li span{color:var(--soft);font-size:15px}.phone li em{font-style:normal;font-weight:700;color:var(--sky)}
+
+.end{text-align:center}.end h2{max-width:17em;margin:0 auto 28px}.end .btns{justify-content:center}
+footer{border-top:1px solid #1c3a55;font-size:16px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-block:22px}
+footer a:not(.logo){text-decoration:none;padding-block:10px}footer a:hover{color:var(--sky)}footer .logo{color:var(--ink)}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--bg);padding:12px 18px;border-radius:12px;font-size:16px;z-index:9}
+#msg:empty{display:none}
+
+@media(max-width:860px){nav{display:none}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+ .views{grid-template-columns:minmax(0,1fr)}
+ .flow .track{display:none}
+ .steps{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:28px}
+ .lead .btn{flex:1 1 100%}.hero{min-height:780px}.scene{top:auto;bottom:0;height:620px}footer .logo{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash,.spin{animation:none}.track svg,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+<svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Vaaleansininen auto ajaa iltahämärässä järven rantaa pitkin">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b2a"/><stop offset=".55" stop-color="#143a59"/><stop offset="1" stop-color="#76bceb"/></linearGradient>
+  <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62a8d8"/><stop offset="1" stop-color="#1d4a6c"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9f6ff" stop-opacity=".6"/><stop offset="1" stop-color="#e9f6ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5c80"/><stop offset="1" stop-color="#0d2236"/></linearGradient>
+  <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9e0fa"/><stop offset="1" stop-color="#6fb6e6"/></linearGradient>
+  <path id="shell" d="M12,-40C5,-60 7,-86 20,-98L34,-105C52,-132 78,-151 110,-153L205,-154C240,-153 264,-132 294,-107C332,-103 373,-95 387,-76C395,-64 395,-50 390,-36L383,-28H352A40,40 0 0 0 272,-28H120A40,40 0 0 0 40,-28H20Z"/>
+  <clipPath id="cs"><use href="#shell"/></clipPath>
+  <g id="car">
+   <ellipse cx="200" cy="0" rx="205" ry="8" fill="#040c14"/>
+   <path d="M40,-28H360V-76H40Z" fill="#06121d"/>
+   <use href="#shell" fill="url(#paint)"/>
+   <g clip-path="url(#cs)"><path d="M0,-68C120,-58 280,-58 400,-72V0H0Z" fill="#4389ba"/><path d="M0,-40H400V0H0Z" fill="#17344c"/><path d="M0,-103H22L18,-82H0Z" fill="#f0584f"/><path d="M400,-96L352,-96C362,-82 376,-77 400,-77Z" fill="#f4fbff"/></g>
+   <path d="M60,-107C75,-129 92,-141 114,-142L159,-143V-107ZM169,-143H204C230,-142 250,-127 272,-107H169Z" fill="url(#glass)"/>
+   <path d="M88,-130L120,-142H138L98,-107H72Z" fill="#a9d6f3" opacity=".22"/>
+   <path d="M164,-107V-42M272,-105C276,-90 274,-78 266,-66" fill="none" stroke="#2f6d9a" stroke-width="2"/>
+   <path d="M138,-92H156M246,-92H262" stroke="#eaf6ff" stroke-width="4" stroke-linecap="round"/>
+   <path d="M256,-116h15q6,0 6,7v3h-21z" fill="#8ccaf2"/>
+   <g id="wh"><circle cx="80" cy="-32" r="32" fill="#07121c"/><g class="spin"><circle cx="80" cy="-32" r="21" fill="#c3d8e6"/><path d="M80,-53V-11M62,-42.500L98,-21.500M62,-21.500L98,-42.500" stroke="#2b4a61" stroke-width="5"/></g><circle cx="80" cy="-32" r="5" fill="#0b1b2a"/></g>
+   <use href="#wh" x="232"/>
+  </g>
+ </defs>
+ <rect y="-900" width="1440" height="901" fill="#0b1b2a"/>
+ <rect width="1440" height="510" fill="url(#sky)"/>
+ <path d="M0,470C160,430 300,452 430,462C600,430 720,420 860,452C1010,420 1180,404 1440,448V520H0Z" fill="#4f93c2"/>
+ <path d="M-20,540V506L-18,509L-15,501L-16,501L-12,491L-8,501L-9,501L-6,509L-6,507L-2,499L-3,499L0,489L4,499L3,499L6,507L7,507L9,500L9,500L12,490L15,500L14,500L17,507L18,505L22,500L21,500L25,494L29,500L28,500L32,505L32,507L35,498L34,498L37,486L40,498L39,498L42,507L42,509L45,499L44,499L47,485L50,499L49,499L52,509L53,504L56,496L55,496L59,485L63,496L62,496L66,504L66,503L68,496L68,496L70,486L73,496L73,496L75,503L76,503L78,498L78,498L81,490L84,498L83,498L86,503L87,508L90,501L89,501L93,492L97,501L96,501L99,508L99,506L103,498L102,498L106,487L109,498L108,498L112,506L112,505L116,498L115,498L119,488L123,498L122,498L126,505L127,508L131,498L129,498L134,484L139,498L138,498L142,508L142,504L146,498L145,498L149,490L153,498L152,498L156,504L156,508L159,503L158,503L161,497L165,503L164,503L167,508L168,505L171,496L170,496L173,483L177,496L176,496L179,505L180,503L184,494L183,494L188,481L192,494L191,494L195,503L195,506L198,496L197,496L201,483L204,496L203,496L206,506L207,503L211,497L210,497L215,488L219,497L218,497L222,503L223,505L226,496L225,496L229,484L233,496L232,496L235,505L236,509L238,503L237,503L240,494L244,503L243,503L245,509L246,504L250,500L249,500L253,493L258,500L257,500L260,504L260,508L263,503L262,503L265,497L268,503L267,503L270,508L271,506L273,498L272,498L276,488L279,498L278,498L281,506L281,504L284,495L283,495L286,484L290,495L289,495L292,504L293,506L296,501L295,501L299,494L303,501L302,501L306,506L306,509L309,503L308,503L311,495L314,503L314,503L316,509L317,508L321,502L320,502L324,494L329,502L328,502L331,508L332,508L334,502L334,502L337,493L340,502L339,502L342,508L343,509L346,504L345,504L349,498L354,504L353,504L356,509L356,508L359,502L358,502L361,494L365,502L364,502L367,508L367,503L370,497L369,497L373,489L376,497L376,497L378,503L379,504L381,497L381,497L384,486L387,497L386,497L388,504L389,506L393,499L392,499L396,491L400,499L399,499L402,506L403,506L407,499L406,499L411,490L415,499L414,499L418,506L419,504L423,499L422,499L426,491L431,499L430,499L433,504L434,504L438,495L437,495L441,483L446,495L445,495L449,504L449,509L452,500L451,500L454,488L457,500L456,500L459,509L460,508L462,499L462,499L465,485L468,499L467,499L470,508L471,504L474,497L473,497L477,488L481,497L480,497L484,504L484,504L486,495L486,495L488,481L491,495L491,495L493,504L494,508L498,502L497,502L501,494L505,502L504,502L508,508L508,504L512,498L511,498L515,490L519,498L518,498L521,504L522,504L525,500L524,500L529,493L533,500L532,500L535,504L536,507L539,497L538,497L542,485L546,497L545,497L548,507L549,504L552,495L551,495L554,481L558,495L557,495L560,504L560,506L562,500L562,500L565,492L567,500L567,500L569,506L570,505L572,500L571,500L574,493L577,500L577,500L579,505L580,505L583,500L582,500L586,493L590,500L589,500L593,505L594,507L598,497L596,497L601,483L606,497L604,497L608,507L609,504L612,496L611,496L616,486L620,496L619,496L622,504L622,508L625,504L624,504L627,498L630,504L629,504L632,508L633,503L636,493L635,493L639,480L644,493L643,493L646,503L647,507L650,500L649,500L653,491L657,500L656,500L660,507L660,503L663,493L662,493L666,479L669,493L668,493L671,503L672,508L675,500L674,500L678,488L682,500L681,500L684,508L685,508L689,499L688,499L692,488L696,499L695,499L699,508L700,507L704,501L702,501L707,492L712,501L711,501L714,507L715,506L719,496L718,496L722,483L727,496L726,496L730,506L730,506L734,497L733,497L737,484L742,497L741,497L744,506L745,506L748,500L747,500L751,491L755,500L754,500L758,506L759,507L762,502L761,502L765,496L769,502L768,502L771,507L772,507L776,498L775,498L780,485L785,498L784,498L788,507L788,506L791,498L790,498L793,486L797,498L796,498L799,506L800,504L803,494L802,494L806,482L810,494L809,494L812,504L813,507L816,502L815,502L819,496L824,502L823,502L826,507L827,507L830,502L829,502L833,494L837,502L836,502L839,507L839,509L843,501L842,501L846,490L849,501L848,501L852,509L852,505L855,501L854,501L857,495L861,501L860,501L863,505L864,504L867,499L866,499L870,491L874,499L873,499L877,504L878,506L882,498L880,498L885,486L890,498L889,498L892,506L893,507L897,501L896,501L900,492L905,501L904,501L908,507L908,508L911,501L910,501L913,492L916,501L915,501L918,508L919,505L923,496L922,496L927,483L931,496L930,496L934,505L935,504L938,498L937,498L941,489L945,498L944,498L947,504L948,508L951,499L950,499L954,486L958,499L957,499L960,508L961,505L964,495L963,495L967,481L972,495L971,495L974,505L974,505L977,498L976,498L979,488L983,498L982,498L985,505L985,507L988,500L987,500L990,491L994,500L993,500L996,507L996,508L1000,502L999,502L1002,494L1006,502L1005,502L1008,508L1010,503L1014,497L1012,497L1017,487L1022,497L1021,497L1025,503L1025,503L1027,494L1026,494L1029,481L1032,494L1031,494L1034,503L1035,505L1039,497L1037,497L1042,487L1046,497L1045,497L1048,505L1049,504L1053,500L1052,500L1056,494L1061,500L1059,500L1063,504L1064,508L1067,504L1066,504L1069,498L1073,504L1072,504L1075,508L1076,503L1079,498L1078,498L1081,491L1084,498L1084,498L1086,503L1087,507L1091,500L1090,500L1094,491L1098,500L1097,500L1100,507L1101,509L1104,500L1103,500L1108,487L1112,500L1111,500L1114,509L1115,506L1118,500L1117,500L1121,493L1126,500L1125,500L1128,506L1128,506L1131,502L1130,502L1133,496L1137,502L1136,502L1139,506L1140,505L1143,499L1142,499L1146,492L1151,499L1149,499L1153,505L1153,506L1156,498L1155,498L1159,486L1163,498L1162,498L1165,506L1165,505L1169,497L1168,497L1172,485L1176,497L1175,497L1178,505L1179,504L1183,494L1182,494L1186,481L1191,494L1189,494L1193,504L1194,504L1198,495L1197,495L1201,484L1206,495L1205,495L1209,504L1209,508L1212,501L1211,501L1215,490L1219,501L1218,501L1221,508L1222,508L1225,501L1224,501L1227,490L1231,501L1230,501L1233,508L1234,506L1238,496L1236,496L1241,483L1245,496L1244,496L1248,506L1248,507L1252,502L1251,502L1255,494L1259,502L1258,502L1262,507L1262,507L1266,499L1265,499L1269,488L1274,499L1273,499L1277,507L1277,509L1279,499L1279,499L1282,486L1285,499L1284,499L1287,509L1288,508L1292,500L1291,500L1296,490L1301,500L1299,500L1303,508L1304,508L1307,499L1306,499L1309,485L1313,499L1312,499L1315,508L1315,506L1318,501L1317,501L1321,494L1324,501L1324,501L1327,506L1327,506L1331,497L1330,497L1334,485L1337,497L1336,497L1340,506L1340,503L1342,494L1342,494L1345,482L1347,494L1347,494L1349,503L1350,505L1354,500L1353,500L1357,493L1362,500L1361,500L1364,505L1365,504L1369,499L1368,499L1372,492L1376,499L1375,499L1379,504L1380,508L1383,500L1382,500L1386,488L1390,500L1389,500L1392,508L1393,506L1396,496L1395,496L1399,483L1403,496L1402,496L1406,506L1407,504L1411,500L1410,500L1414,493L1419,500L1418,500L1422,504L1422,507L1425,501L1424,501L1428,493L1432,501L1431,501L1434,507L1435,508L1439,501L1438,501L1442,491L1446,501L1445,501L1448,508L1449,505L1452,499L1451,499L1455,491L1459,499L1458,499L1461,505V540Z" fill="#27597d"/>
+ <rect y="518" width="1440" height="130" fill="url(#lake)"/>
+ <path d="M180,540H520M610,552H1010M1090,538H1330M420,572H700M860,584H1180" stroke="#b5dcf5" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+ <path d="M-20,660V612L-14,610L-5,574L-8,574L3,524L15,574L12,574L21,610L23,612L33,574L30,574L41,522L52,574L49,574L59,612L60,612L68,593L66,593L76,567L86,593L83,593L92,612L93,609L101,580L99,580L108,540L118,580L116,580L124,609L126,611L136,585L133,585L145,547L157,585L154,585L164,611L165,612L175,584L172,584L183,545L194,584L191,584L200,612L202,612L211,596L208,596L219,574L229,596L226,596L235,612L236,615L244,577L242,577L251,525L260,577L258,577L265,615L267,610L274,584L272,584L280,548L289,584L286,584L293,610L295,614L303,580L301,580L310,533L319,580L317,580L325,614L326,610L334,588L332,588L341,558L351,588L348,588L356,610L358,610L367,573L364,573L374,522L385,573L382,573L391,610L393,610L402,595L399,595L410,575L421,595L418,595L427,610L428,611L435,580L433,580L441,537L449,580L447,580L454,611L456,610L463,580L461,580L470,540L479,580L476,580L484,610L486,612L495,595L493,595L503,571L514,595L511,595L520,612L521,612L528,593L526,593L534,567L543,593L540,593L547,612L549,611L557,588L555,588L564,556L573,588L571,588L579,611L580,610L589,592L586,592L596,567L606,592L603,592L611,610L613,612L622,582L619,582L629,541L640,582L637,582L646,612L648,614L657,585L654,585L666,545L677,585L674,585L684,614L684,614L691,582L689,582L697,537L705,582L703,582L710,614L713,611L723,589L720,589L732,559L743,589L740,589L750,611L752,615L761,595L759,595L770,568L782,595L779,595L789,615L790,610L800,593L797,593L809,569L820,593L817,593L827,610L828,610L837,589L834,589L845,561L856,589L853,589L862,610L864,614L873,589L871,589L882,555L893,589L890,589L900,614L900,613L906,589L904,589L912,556L920,589L918,589L924,613L926,613L932,594L930,594L937,567L944,594L943,594L949,613L952,610L962,572L959,572L970,520L982,572L979,572L989,610L990,612L998,579L995,579L1005,534L1014,579L1012,579L1020,612L1022,609L1031,591L1028,591L1039,564L1049,591L1047,591L1055,609L1056,612L1062,597L1060,597L1068,576L1076,597L1074,597L1080,612L1082,610L1090,582L1088,582L1098,543L1107,582L1105,582L1113,610L1114,614L1121,595L1118,595L1127,568L1135,595L1133,595L1139,614L1143,610L1153,573L1150,573L1162,522L1174,573L1171,573L1181,610L1180,612L1187,574L1185,574L1192,523L1200,574L1198,574L1204,612L1207,612L1216,590L1213,590L1224,559L1235,590L1232,590L1241,612L1243,613L1251,588L1248,588L1258,554L1268,588L1265,588L1273,613L1274,614L1280,583L1278,583L1285,539L1292,583L1291,583L1297,614L1298,613L1305,588L1303,588L1311,553L1319,588L1317,588L1324,613L1326,610L1333,591L1331,591L1340,565L1349,591L1347,591L1355,610L1356,614L1364,600L1362,600L1372,579L1381,600L1379,600L1387,614L1389,614L1399,583L1396,583L1407,539L1418,583L1415,583L1424,614L1426,613L1434,588L1432,588L1442,555L1452,588L1450,588L1458,613L1460,614L1468,576L1465,576L1475,523L1484,576L1482,576L1490,614V660Z" fill="#0f2b42"/>
+ <g transform="translate(1026 430)"><path d="M42,100V216M222,100V216" stroke="#8aa5b8" stroke-width="8"/><rect width="264" height="122" rx="10" fill="#1d62a8"/><rect x="5" y="5" width="254" height="112" rx="7" fill="none" stroke="#fff" stroke-width="3"/><g fill="#fff" font-family="Nunito Sans,Segoe UI,sans-serif" font-size="34" font-weight="700"><text x="24" y="52">Tampere</text><text x="240" y="52" text-anchor="end">180</text><text x="24" y="97">Oulu</text><text x="240" y="97" text-anchor="end">610</text></g></g>
+ <rect y="640" width="1440" height="160" fill="#0a1723"/>
+ <rect y="640" width="1440" height="6" fill="#2b5472"/>
+ <path d="M0,668H1440" stroke="#d6e6f1" stroke-width="4" opacity=".7"/>
+ <g class="dash"><path d="M0,762H1600" stroke="#d6e6f1" stroke-width="8" stroke-dasharray="64 56"/></g>
+ <path d="M902,634L1440,606V726L902,646Z" fill="url(#beam)"/>
+ <use href="#car" x="520" y="724"/>
+</svg>
+<div class="wrap">
+ <header>
+  <a class="logo" href="#" aria-label="Chilo, etusivu"><i>C</i>CHILO</a>
+  <nav aria-label="Päävalikko"><a href="#vaiheet">Näin se toimii</a><a href="#yrityksille">Yrityksille</a><a href="#kuljettajille">Kuljettajille</a></nav>
+  <a class="btn quiet" data-link="kirjaudu" href="#">Kirjaudu</a>
+ </header>
+ <main class="lead">
+  <h1>Siirrä auto kaupungista toiseen</h1>
+  <p>Tilaa siirto Chilossa. Kuljettaja noutaa auton, ajaa sen perille ja luovuttaa sen vastaanottajalle.</p>
+  <div class="btns"><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a><a class="btn quiet" href="#kuljettajille">Aja Chilolle</a></div>
+ </main>
+</div>
+</div>
+
+<section class="band flow" id="vaiheet"><div class="wrap">
+ <div class="top"><h2>Yksi siirto, neljä vaihetta</h2><p>Valitse vaihe, niin näet, mitä siirrosta näkyy tilaajalle ja mitä kuljettajalle.</p></div>
+ <div class="track" id="track" style="--p:2" aria-hidden="true"><svg viewBox="0 -160 400 170"><use href="#car"/></svg></div>
+ <ol class="steps" id="steps">
+  <li><button aria-pressed="false"><b>Tilaus</b>Kerro auto, noutopaikka, määränpää ja aika.</button></li>
+  <li><button aria-pressed="false"><b>Nouto</b>Kuljettaja ottaa ajon, saa avaimet ja tarkistaa auton.</button></li>
+  <li><button aria-pressed="true"><b>Ajo</b>Auto kulkee perille omilla pyörillään.</button></li>
+  <li><button aria-pressed="false"><b>Luovutus</b>Vastaanottaja saa auton ja avaimet.</button></li>
+ </ol>
+ <div class="views" aria-live="polite">
+  <div class="app"><small>Tilaaja näkee</small><p class="state" id="s0">Auto on matkalla</p><dl id="d0"><div><dt>Auto</dt><dd>Volvo V60, ABC-123</dd></div><div><dt>Reitti</dt><dd>Helsinki – Tampere</dd></div><div><dt>Arvio perillä</dt><dd>14.20</dd></div></dl></div>
+  <div class="app"><small>Kuljettaja näkee</small><p class="state" id="s1">Aja Tampereelle</p><dl id="d1"><div><dt>Matka</dt><dd>noin 180 km</dd></div><div><dt>Lähtö</dt><dd>12.05</dd></div><div><dt>Luovutus</dt><dd>Tampere, autoliike</dd></div></dl></div>
+ </div>
+ <p class="note">Näkymät ovat esimerkkejä.</p>
+</div></section>
+
+<section class="band biz" id="yrityksille"><div class="wrap two">
+ <div><h2>Yrityksille, joiden autot ovat väärässä paikassa</h2><p>Oman väen ei tarvitse lähteä ajamaan autoa toiselle paikkakunnalle ja miettiä paluukyytiä. Tilaa siirto ja jatka omia töitä.</p><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a></div>
+ <ul class="uses">
+  <li><h3>Autoliikkeet</h3><span>Vaihtoauto toiseen toimipisteeseen tai myyty auto ostajalle.</span></li>
+  <li><h3>Autovuokraamot</h3><span>Toiseen kaupunkiin palautettu auto takaisin omalle asemalle.</span></li>
+  <li><h3>Leasing ja yritysautot</h3><span>Uusi auto käyttäjälle ja vanha palautukseen.</span></li>
+  <li><h3>Korjaamot</h3><span>Auto asiakkaalta huoltoon ja takaisin.</span></li>
+ </ul>
+</div></section>
+
+<section class="band drv" id="kuljettajille"><div class="wrap two">
+ <div><h2>Kuljettajana valitset itse ajosi</h2><p>Kuljettajaportaalissa näet tarjolla olevat ajot. Ota reitti, joka sopii päivääsi, nouda auto ja aja se perille.</p><div class="btns"><a class="btn" data-link="rekisteroidy" href="#">Rekisteröidy kuljettajaksi</a><a class="btn quiet" data-link="kirjaudu" href="#">Kirjaudu portaaliin</a></div></div>
+ <div class="phone"><h3>Vapaat ajot</h3><ul>
+  <li><b>Helsinki – Tampere</b><em>180 km</em><span>Nouto tänään klo 12</span></li>
+  <li><b>Turku – Helsinki</b><em>170 km</em><span>Nouto huomenna klo 9</span></li>
+  <li><b>Jyväskylä – Oulu</b><em>340 km</em><span>Nouto huomenna klo 10</span></li>
+  <li><b>Lahti – Helsinki</b><em>105 km</em><span>Nouto huomenna klo 15</span></li>
+ </ul><p class="note">Esimerkkiajoja, matkat noin.</p></div>
+</div></section>
+
+<section class="band end"><div class="wrap"><h2>Mihin autosi pitäisi saada?</h2><div class="btns"><a class="btn" data-link="tilaa" href="#">Tilaa siirto</a><a class="btn quiet" data-link="rekisteroidy" href="#">Rekisteröidy kuljettajaksi</a></div></div></section>
+
+<footer><div class="wrap"><a class="logo" href="#"><i>C</i>CHILO</a><a href="#vaiheet">Näin se toimii</a><a href="#yrityksille">Yrityksille</a><a href="#kuljettajille">Kuljettajille</a></div></footer>
+<div id="msg" role="status"></div>
+
+<script>
+{
+// LISÄÄ OSOITTEET TÄHÄN ennen julkaisua. Kaikki sivun painikkeet käyttävät näitä.
+const LINKS={
+  tilaa:'',         // siirron tilaus tai yhteydenotto
+  rekisteroidy:'',  // kuljettajan rekisteröityminen
+  kirjaudu:''       // kuljettajaportaalin kirjautuminen
+};
+const $=i=>document.getElementById(i);let timer;
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const url=LINKS[a.dataset.link];
+  if(url)a.href=url;
+  else a.addEventListener('click',e=>{e.preventDefault();$('msg').textContent='Tämän painikkeen osoite puuttuu vielä.';clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',3500)});
+});
+const car=['Auto','Volvo V60, ABC-123'],route=['Reitti','Helsinki – Tampere'];
+const S=[
+ [['Siirto on tilattu',[car,route,['Nouto','tänään klo 12']]],['Uusi ajo tarjolla',[route,['Matka','noin 180 km'],['Nouto','tänään klo 12']]]],
+ [['Kuljettaja noutaa autoa',[car,route,['Noutopaikka','Helsinki, autoliike']]],['Tarkista auto ennen lähtöä',[['Avaimet','saatu'],['Auton kunto','tarkistettu'],['Mittarilukema','48 210 km']]]],
+ [['Auto on matkalla',[car,route,['Arvio perillä','14.20']]],['Aja Tampereelle',[['Matka','noin 180 km'],['Lähtö','12.05'],['Luovutus','Tampere, autoliike']]]],
+ [['Auto on luovutettu',[car,route,['Luovutettu','14.18']]],['Ajo on valmis',[['Avaimet','luovutettu'],['Mittarilukema','48 390 km'],['Luovutettu','14.18']]]]
+];
+const btn=[...$('steps').querySelectorAll('button')];
+btn.forEach((b,i)=>b.addEventListener('click',()=>{
+  btn.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));
+  $('track').style.setProperty('--p',i);
+  S[i].forEach(([t,rows],k)=>{$('s'+k).textContent=t;$('d'+k).innerHTML=rows.map(([a,c])=>`<div><dt>${a}</dt><dd>${c}</dd></div>`).join('')});
+}));
+}
+</script>
+</body>
+</html>
